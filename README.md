@@ -107,26 +107,75 @@ git push origin v0.1.0
 
 ---
 
-## 六、本地开发与打包（可选）
+## 六、源码编译与本地运行
 
-### 环境要求（无需 Node.js）
-- **Go** `1.22+`
-- **Wails CLI v2**：
-  ```bash
-  go install github.com/wailsapp/wails/v2/cmd/wails@v2.9.2
-  ```
-- macOS 本机打包额外需要 Xcode Command Line Tools：`xcode-select --install`
+如果你想自己修改代码，或在本地直接从源码编译出免安装程序，按以下步骤操作即可。
 
-### 本地一键编译
+### 1. 环境准备（无需 Node.js）
+
+前端采用纯原生 HTML/CSS/JS，不依赖 npm 或前端构建工具，只需安装 Go 与 Wails CLI：
+
+- **Windows**
+  1. 安装 **Go 1.22+**（[官网下载](https://go.dev/dl/) 或 `winget install GoLang.Go`）
+  2. 安装 **Wails CLI v2**：
+     ```powershell
+     go install github.com/wailsapp/wails/v2/cmd/wails@v2.9.2
+     ```
+  3. 确认环境就绪（Win10/11 已自带 WebView2，无需额外安装 MinGW/C++ 编译器）：
+     ```powershell
+     go version
+     wails doctor
+     ```
+
+- **macOS**
+  1. 安装 Xcode Command Line Tools：
+     ```bash
+     xcode-select --install
+     ```
+  2. 安装 **Go 1.22+** 与 **Wails CLI v2**：
+     ```bash
+     brew install go
+     go install github.com/wailsapp/wails/v2/cmd/wails@v2.9.2
+     ```
+
+### 2. 拉取源码并同步依赖
+
 ```bash
+git clone git@github.com:zlhy7/soloproxy.git
+cd soloproxy
 go mod tidy
-
-# Windows 本地编译单文件 EXE
-wails build -clean -platform windows/amd64
-
-# macOS 本地编译通用 App
-wails build -clean -platform darwin/universal
 ```
+
+### 3. 本地开发调试模式（热重载）
+
+```bash
+wails dev
+```
+执行后会自动编译并弹出 SoloProxy 桌面窗口，修改前端文件可实时刷新。
+
+### 4. 本地编译免安装成品
+
+- **Windows 编译单文件 EXE**：
+  ```powershell
+  wails build -clean -platform windows/amd64
+  ```
+  编译完成后，**本地启动路径**为：
+  ```text
+  build\bin\SoloProxy.exe
+  ```
+  直接双击该 `.exe` 即可启动（可复制到任意文件夹使用，无需安装）。
+
+- **macOS 编译通用 App（Apple Silicon + Intel）**：
+  ```bash
+  wails build -clean -platform darwin/universal
+  ```
+  编译完成后，**本地启动路径**为：
+  ```text
+  build/bin/SoloProxy.app
+  ```
+  直接双击启动，或拖入 `/Applications` 即可。
+
+> **跨平台说明**：Windows 本地仅能编译 Windows `.exe`，macOS 本地仅能编译 macOS `.app`。如需同时获得双端免安装包，直接推送 tag 触发上方第五节的 **GitHub Actions** 即可。
 
 ---
 
