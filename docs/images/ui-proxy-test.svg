@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', sans-serif">
+  <rect width="960" height="440" rx="14" fill="#f1f5f9"/>
+  <rect x="20" y="20" width="920" height="400" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+
+  <!-- Header -->
+  <text x="44" y="56" fill="#0f172a" font-size="17" font-weight="700">代理地址配置 &amp; 官方测试地址体检</text>
+  <text x="44" y="75" fill="#64748b" font-size="12">直接通过本地代理探测 4 款预置工具实际调用的官方接口，同步校验出口 IP 与地区</text>
+  <rect x="756" y="40" width="160" height="32" rx="7" fill="#2563eb"/>
+  <text x="836" y="60" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="600">一键测通全部官方地址</text>
+  <line x1="44" y1="90" x2="916" y2="90" stroke="#e2e8f0"/>
+
+  <!-- Proxy Config Row -->
+  <rect x="44" y="106" width="872" height="72" rx="9" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="62" y="128" fill="#334155" font-size="12" font-weight="600">默认本地代理地址</text>
+  <rect x="62" y="136" width="240" height="30" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="74" y="155" fill="#0f172a" font-size="12" font-family="Consolas, monospace">http://127.0.0.1:10808</text>
+  <rect x="310" y="136" width="88" height="30" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="354" y="155" text-anchor="middle" fill="#0f172a" font-size="11.5">自动探测</text>
+
+  <text x="424" y="128" fill="#334155" font-size="12" font-weight="600">内网绕过规则 (NO_PROXY)</text>
+  <rect x="424" y="136" width="474" height="30" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="436" y="155" fill="#475569" font-size="11" font-family="Consolas, monospace">localhost,127.0.0.1,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16,*.local</text>
+
+  <!-- Table -->
+  <rect x="44" y="194" width="872" height="206" rx="9" fill="#ffffff" stroke="#e2e8f0"/>
+  <rect x="44" y="194" width="872" height="36" rx="9" fill="#f8fafc"/>
+  <text x="62" y="217" fill="#0f172a" font-size="12.5" font-weight="700">预置 4 款工具 · 官方真实接口连通性检测</text>
+  <rect x="676" y="202" width="224" height="20" rx="10" fill="#dcfce7"/>
+  <text x="788" y="216" text-anchor="middle" fill="#15803d" font-size="11" font-weight="600">出口 IP: 104.28.166.31 (US · CF)</text>
+
+  <!-- Table Headers -->
+  <line x1="44" y1="230" x2="916" y2="230" stroke="#e2e8f0"/>
+  <text x="62" y="250" fill="#64748b" font-size="11" font-weight="600">预置工具</text>
+  <text x="190" y="250" fill="#64748b" font-size="11" font-weight="600">实际调用官方地址</text>
+  <text x="586" y="250" fill="#64748b" font-size="11" font-weight="600">正常判定</text>
+  <text x="740" y="250" fill="#64748b" font-size="11" font-weight="600">代理实测状态</text>
+
+  <!-- Rows -->
+  <line x1="44" y1="260" x2="916" y2="260" stroke="#e2e8f0"/>
+  <text x="62" y="283" fill="#0f172a" font-size="12.5" font-weight="700">ChatGPT</text>
+  <text x="190" y="283" fill="#334155" font-size="11" font-family="Consolas, monospace">https://chatgpt.com · https://api.openai.com</text>
+  <text x="586" y="283" fill="#64748b" font-size="11.5">200 / 401</text>
+  <rect x="740" y="268" width="140" height="20" rx="10" fill="#dcfce7"/>
+  <text x="810" y="282" text-anchor="middle" fill="#15803d" font-size="11" font-weight="600">● 调通 (200 · 214ms)</text>
+
+  <line x1="44" y1="295" x2="916" y2="295" stroke="#e2e8f0"/>
+  <text x="62" y="318" fill="#0f172a" font-size="12.5" font-weight="700">Cursor</text>
+  <text x="190" y="318" fill="#334155" font-size="11" font-family="Consolas, monospace">https://api2.cursor.sh · https://api.anthropic.com</text>
+  <text x="586" y="318" fill="#64748b" font-size="11.5">200 / 401 / 404</text>
+  <rect x="740" y="303" width="140" height="20" rx="10" fill="#dcfce7"/>
+  <text x="810" y="317" text-anchor="middle" fill="#15803d" font-size="11" font-weight="600">● 调通 (401 · 189ms)</text>
+
+  <line x1="44" y1="330" x2="916" y2="330" stroke="#e2e8f0"/>
+  <text x="62" y="353" fill="#0f172a" font-size="12.5" font-weight="700">Antigravity</text>
+  <text x="190" y="353" fill="#334155" font-size="11" font-family="Consolas, monospace">daily-cloudcode-pa.googleapis.com/v1internal:loadCodeAssist</text>
+  <text x="586" y="353" fill="#64748b" font-size="11.5">401 / 200 + 地区</text>
+  <rect x="740" y="338" width="152" height="20" rx="10" fill="#dcfce7"/>
+  <text x="816" y="352" text-anchor="middle" fill="#15803d" font-size="11" font-weight="600">● 调通 (401 · US · 268ms)</text>
+
+  <line x1="44" y1="365" x2="916" y2="365" stroke="#e2e8f0"/>
+  <text x="62" y="388" fill="#0f172a" font-size="12.5" font-weight="700">Orca</text>
+  <text x="190" y="388" fill="#334155" font-size="11" font-family="Consolas, monospace">https://api.anthropic.com · https://api.openai.com</text>
+  <text x="586" y="388" fill="#64748b" font-size="11.5">401 / 200</text>
+  <rect x="740" y="373" width="140" height="20" rx="10" fill="#dcfce7"/>
+  <text x="810" y="387" text-anchor="middle" fill="#15803d" font-size="11" font-weight="600">● 调通 (401 · 195ms)</text>
+</svg>

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 320" width="960" height="320" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', sans-serif">
+  <rect width="960" height="320" rx="14" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="480" y="36" text-anchor="middle" fill="#0f172a" font-size="16" font-weight="700">SoloProxy 单应用进程级代理隔离原理（不动系统代理 · 不开 TUN · 不写全局 Env）</text>
+
+  <!-- Left: Desktop Shortcut -->
+  <rect x="34" y="68" width="210" height="196" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+  <rect x="34" y="68" width="210" height="34" rx="10" fill="#2563eb"/>
+  <text x="139" y="90" text-anchor="middle" fill="#ffffff" font-size="12.5" font-weight="700">1. 同图标桌面代理入口</text>
+  <text x="50" y="126" fill="#0f172a" font-size="12" font-weight="600">Windows：</text>
+  <text x="50" y="144" fill="#475569" font-size="11">桌面 .lnk (复用原 .exe 图标)</text>
+  <text x="50" y="160" fill="#475569" font-size="11">→ UTF-8 BOM .ps1 静默拉起</text>
+  <text x="50" y="192" fill="#0f172a" font-size="12" font-weight="600">macOS：</text>
+  <text x="50" y="210" fill="#475569" font-size="11">独立 .app (复用原 .icns 图标)</text>
+  <text x="50" y="226" fill="#475569" font-size="11">→ zsh 直接 exec 二进制</text>
+  <text x="50" y="246" fill="#15803d" font-size="10.5">✓ 脱离主工具也可永久独立运行</text>
+
+  <!-- Arrow 1 -->
+  <line x1="244" y1="166" x2="296" y2="166" stroke="#2563eb" stroke-width="2"/>
+  <polygon points="296,166 286,160 286,172" fill="#2563eb"/>
+
+  <!-- Middle: Multi-channel injection -->
+  <rect x="300" y="68" width="320" height="196" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+  <rect x="300" y="68" width="320" height="34" rx="10" fill="#eff6ff"/>
+  <text x="460" y="90" text-anchor="middle" fill="#1d4ed8" font-size="12.5" font-weight="700">2. 启动前自检 + 进程树三通道注入</text>
+
+  <rect x="316" y="114" width="288" height="36" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="328" y="130" fill="#0f172a" font-size="11.5" font-weight="600">界面层 (Chromium / Electron)</text>
+  <text x="328" y="144" fill="#64748b" font-size="10.5" font-family="Consolas, monospace">--proxy-server &amp; --proxy-bypass-list</text>
+
+  <rect x="316" y="158" width="288" height="36" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="328" y="174" fill="#0f172a" font-size="11.5" font-weight="600">后端 / 侧车层 (codex / language_server / sidecar)</text>
+  <text x="328" y="188" fill="#64748b" font-size="10.5" font-family="Consolas, monospace">仅进程内 HTTP_PROXY / HTTPS_PROXY / NO_PROXY</text>
+
+  <rect x="316" y="202" width="288" height="46" rx="6" fill="#f0fdf4" stroke="#bbf7d0"/>
+  <text x="328" y="220" fill="#15803d" font-size="11.5" font-weight="600">安全防呆：端口归属校验 + 2s TCP探测 + 杀旧实例</text>
+  <text x="328" y="236" fill="#166534" font-size="10.5">Cursor 额外联动 settings.json (override + 自动备份)</text>
+
+  <!-- Arrow 2 Top (Proxy) -->
+  <line x1="620" y1="132" x2="682" y2="112" stroke="#16a34a" stroke-width="2"/>
+  <polygon points="682,112 670,110 674,121" fill="#16a34a"/>
+
+  <!-- Arrow 2 Bottom (Intranet Direct) -->
+  <line x1="620" y1="202" x2="682" y2="222" stroke="#64748b" stroke-width="2" stroke-dasharray="4 3"/>
+  <polygon points="682,222 674,213 670,224" fill="#64748b"/>
+
+  <!-- Right Top: Local Proxy -->
+  <rect x="686" y="68" width="240" height="88" rx="10" fill="#f0fdf4" stroke="#86efac"/>
+  <text x="702" y="94" fill="#15803d" font-size="13" font-weight="700">目标 App 外网流量 → 本地代理</text>
+  <text x="702" y="116" fill="#166534" font-size="11" font-family="Consolas, monospace">http://127.0.0.1:10808 / 1087</text>
+  <text x="702" y="138" fill="#166534" font-size="11">ChatGPT / Cursor / Antigravity / Orca</text>
+
+  <!-- Right Bottom: Other apps untouched -->
+  <rect x="686" y="176" width="240" height="88" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="702" y="202" fill="#0f172a" font-size="13" font-weight="700">其他所有软件 &amp; 内网 → 原样直连</text>
+  <text x="702" y="224" fill="#475569" font-size="11">公司 VPN / aTrust / Git / 浏览器</text>
+  <text x="702" y="246" fill="#64748b" font-size="10.5">10/8 · 172.16/12 · 192.168/16 自动绕过</text>
+
+  <text x="480" y="298" text-anchor="middle" fill="#64748b" font-size="11.5">SoloProxy · by zlhy7 — 进程退出即清理环境变量，对系统零残留</text>
+</svg>

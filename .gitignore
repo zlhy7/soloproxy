@@ -1,0 +1,16 @@
+# Build outputs (never commit compiled binaries)
+build/bin/
+*.exe
+*.app
+*.dmg
+*.zip
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local runtime data & logs
+*.log
+.env

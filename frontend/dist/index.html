@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SoloProxy · by zlhy7</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">SP</div>
+        <div>
+          <div class="brand-title">SoloProxy</div>
+          <div class="brand-sub">by zlhy7 · <span id="osTag">Desktop</span></div>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-btn active" data-tab="manage" onclick="switchTab('manage', this)">
+          <span>入口管理与扫描</span>
+          <span class="nav-badge" id="entryCountBadge">0</span>
+        </button>
+        <button class="nav-btn" data-tab="create" onclick="switchTab('create', this)">
+          <span>+ 手动添加软件</span>
+        </button>
+        <button class="nav-btn" data-tab="proxy" onclick="switchTab('proxy', this)">
+          <span>代理与官方测通</span>
+        </button>
+      </nav>
+
+      <div class="proxy-pill">
+        <div class="pill-row">
+          <span class="dot" id="proxyDot"></span>
+          <span id="proxyStatusLabel">检测代理中...</span>
+        </div>
+        <div class="pill-meta" id="sidebarProxyUrl">http://127.0.0.1:10808</div>
+        <div class="pill-meta" id="sidebarExitInfo">出口检测中...</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div id="toast" class="toast">
+        <span id="toastText"></span>
+        <button class="btn btn-sm" onclick="hideToast()">关闭</button>
+      </div>
+
+      <!-- 视图 1：扫描与管理 -->
+      <section id="view-manage" class="view active">
+        <div class="topbar">
+          <div>
+            <div class="page-title">本机自动扫描 &amp; 代理入口管理</div>
+            <div class="page-desc">自动识别预置 4 款软件路径，一键生成同图标桌面代理入口，不动系统代理与全局环境变量</div>
+          </div>
+          <div class="btn-row">
+            <button class="btn" onclick="refreshDashboard(true)">重新扫描本机</button>
+            <button class="btn btn-primary" onclick="createAllDetected()">一键创建全部已检测</button>
+          </div>
+        </div>
+
+        <div class="scan-panel">
+          <div class="scan-head">
+            <div class="section-title">预置 4 款软件 · 本机自动扫描（ChatGPT / Cursor / Antigravity / Orca）</div>
+            <span class="tag ok" id="scanSummary">扫描中...</span>
+          </div>
+          <div class="scan-grid" id="scanGrid"></div>
+        </div>
+
+        <div class="section-bar">
+          <div class="section-title">已创建的托管代理入口</div>
+          <span class="muted-small" id="configDirHint"></span>
+        </div>
+        <div class="entry-list" id="entryList"></div>
+      </section>
+
+      <!-- 视图 2：手动添加软件 -->
+      <section id="view-create" class="view">
+        <div class="topbar">
+          <div>
+            <div class="page-title">手动添加自定义软件</div>
+            <div class="page-desc">选择任意软件的主启动进程，自动复用原图标并创建「原名称（走代理）」桌面入口</div>
+          </div>
+        </div>
+
+        <div class="form-card">
+          <div class="form-row">
+            <label class="label" id="exeLabel">1. 选择软件主启动进程 (.exe / .app)</label>
+            <div class="input-group">
+              <input class="input mono" id="fExe" placeholder="点击右侧按钮选择目标程序，或从运行中进程选取" />
+              <button class="btn" onclick="pickBinary()">选择程序</button>
+              <button class="btn" onclick="openProcessPicker()">从运行中进程选</button>
+            </div>
+          </div>
+
+          <div id="procPickerBox" class="proc-picker" style="display:none;">
+            <div class="proc-picker-head">
+              <span>当前运行中的窗口进程（点击选中）</span>
+              <button class="btn btn-sm" onclick="document.getElementById('procPickerBox').style.display='none'">收起</button>
+            </div>
+            <div id="procList" class="proc-list"></div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-row">
+              <label class="label">2. 新快捷方式名称</label>
+              <input class="input" id="fName" placeholder="默认：原名称（走代理）" />
+            </div>
+            <div class="form-row">
+              <label class="label">使用代理地址</label>
+              <input class="input mono" id="fProxy" value="http://127.0.0.1:10808" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label class="label">3. 代理注入策略</label>
+            <div class="checks">
+              <label class="check-item">
+                <input type="checkbox" id="cCli" checked />
+                <div>
+                  <div>界面层命令行参数</div>
+                  <div class="check-sub">--proxy-server &amp; --proxy-bypass-list</div>
+                </div>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" id="cEnv" checked />
+                <div>
+                  <div>子进程级环境变量</div>
+                  <div class="check-sub">HTTP_PROXY / HTTPS_PROXY / ALL_PROXY</div>
+                </div>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" id="cKill" checked />
+                <div>
+                  <div>启动前结束同名旧实例</div>
+                  <div class="check-sub">防止单实例应用静默忽略代理参数</div>
+                </div>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" id="cSettings" />
+                <div>
+                  <div>同步 Cursor settings.json</div>
+                  <div class="check-sub">写入 http.proxySupport=override 并自动备份</div>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label class="label">4. 官方业务测试地址（多个地址用英文逗号分隔）</label>
+            <input class="input mono" id="fTestUrls" placeholder="https://api.openai.com, https://api.anthropic.com" />
+          </div>
+
+          <div class="form-actions">
+            <button class="btn" onclick="testCustomUrls()">测试能否调通</button>
+            <button class="btn btn-primary" onclick="submitCustomEntry()">创建桌面代理入口</button>
+          </div>
+          <div id="customTestOut" class="test-inline-out"></div>
+        </div>
+      </section>
+
+      <!-- 视图 3：代理配置与官方测试中心 -->
+      <section id="view-proxy" class="view">
+        <div class="topbar">
+          <div>
+            <div class="page-title">代理地址配置 &amp; 官方测试地址体检</div>
+            <div class="page-desc">统一管理默认代理端口与内网绕过规则，实测预置 4 款工具真实调用的官方接口</div>
+          </div>
+          <button class="btn btn-primary" onclick="runAllPresetTests()">一键测通全部官方地址</button>
+        </div>
+
+        <div class="form-card">
+          <div class="form-grid-2">
+            <div class="form-row">
+              <label class="label">默认代理地址</label>
+              <div class="input-group">
+                <input class="input mono" id="gProxy" value="http://127.0.0.1:10808" />
+                <button class="btn" onclick="autoDetectProxy()">自动探测端口</button>
+                <button class="btn btn-primary" onclick="saveGlobalConfig()">保存并同步</button>
+              </div>
+            </div>
+            <div class="form-row">
+              <label class="label">端口归属校验白名单（逗号分隔）</label>
+              <input class="input mono" id="gOwners" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label class="label">内网绕过规则 (NO_PROXY / bypass-list)</label>
+            <input class="input mono" id="gNoProxy" />
+          </div>
+
+          <label class="inline-check">
+            <input type="checkbox" id="gVerifyOwner" checked />
+            <span>启动前校验本地代理端口归属进程（防止双 VPN 抢端口导致走错线路）</span>
+          </label>
+        </div>
+
+        <div class="form-card table-card">
+          <div class="table-head">
+            <div class="section-title">预置 4 款工具 · 官方真实调用地址连通性检测</div>
+            <span class="tag" id="exitIpBadge">等待检测</span>
+          </div>
+          <table class="test-table">
+            <thead>
+              <tr>
+                <th>预置工具</th>
+                <th>官方真实调用地址</th>
+                <th>预期正常响应</th>
+                <th>实测结果</th>
+              </tr>
+            </thead>
+            <tbody id="presetTestBody">
+              <tr>
+                <td colspan="4" class="empty-cell">点击右上角「一键测通全部官方地址」开始经由当前代理探测</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

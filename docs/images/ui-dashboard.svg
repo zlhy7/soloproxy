@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+  <rect width="960" height="560" rx="14" fill="#f1f5f9"/>
+  <rect x="20" y="20" width="920" height="520" rx="12" fill="#ffffff" stroke="#e2e8f0" filter="url(#shadow)"/>
+
+  <!-- Sidebar -->
+  <path d="M20 32 Q20 20 32 20 L228 20 L228 540 L32 540 Q20 540 20 528 Z" fill="#f8fafc"/>
+  <line x1="228" y1="20" x2="228" y2="540" stroke="#e2e8f0"/>
+
+  <!-- Brand -->
+  <rect x="38" y="40" width="34" height="34" rx="9" fill="#2563eb"/>
+  <text x="55" y="62" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="700">SP</text>
+  <text x="82" y="55" fill="#0f172a" font-size="15" font-weight="700">SoloProxy</text>
+  <text x="82" y="71" fill="#64748b" font-size="11">by zlhy7 · Win / macOS</text>
+
+  <!-- Nav -->
+  <rect x="34" y="96" width="178" height="36" rx="8" fill="#2563eb"/>
+  <text x="48" y="119" fill="#ffffff" font-size="13" font-weight="600">入口管理与扫描</text>
+  <rect x="182" y="105" width="20" height="18" rx="9" fill="rgba(255,255,255,0.25)"/>
+  <text x="192" y="118" text-anchor="middle" fill="#ffffff" font-size="11">4</text>
+
+  <text x="48" y="156" fill="#334155" font-size="13">+ 手动添加软件</text>
+  <text x="48" y="192" fill="#334155" font-size="13">代理与官方测通</text>
+
+  <!-- Proxy status pill -->
+  <rect x="34" y="446" width="178" height="76" rx="9" fill="#ffffff" stroke="#e2e8f0"/>
+  <circle cx="50" cy="466" r="4.5" fill="#16a34a"/>
+  <text x="61" y="470" fill="#0f172a" font-size="12" font-weight="600">本地代理在线</text>
+  <text x="46" y="490" fill="#475569" font-size="11" font-family="Consolas, monospace">http://127.0.0.1:10808</text>
+  <text x="46" y="508" fill="#64748b" font-size="10.5">出口: 104.28.166.31 (US)</text>
+
+  <!-- Main Header -->
+  <text x="252" y="56" fill="#0f172a" font-size="17" font-weight="700">本机自动扫描 &amp; 代理入口管理</text>
+  <text x="252" y="75" fill="#64748b" font-size="11.5">自动识别预置 4 款软件，一键创建同图标桌面快捷方式，不动系统代理与全局环境变量</text>
+  <rect x="700" y="42" width="94" height="30" rx="7" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="747" y="61" text-anchor="middle" fill="#0f172a" font-size="12">重新扫描本机</text>
+  <rect x="802" y="42" width="118" height="30" rx="7" fill="#2563eb"/>
+  <text x="861" y="61" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="600">一键创建全部</text>
+  <line x1="252" y1="90" x2="920" y2="90" stroke="#e2e8f0"/>
+
+  <!-- Auto Scan Box -->
+  <rect x="252" y="104" width="668" height="162" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="268" y="127" fill="#0f172a" font-size="12.5" font-weight="600">预置 4 款软件 · 本机自动扫描结果（免手动找路径）</text>
+  <rect x="774" y="112" width="130" height="20" rx="10" fill="#dcfce7"/>
+  <text x="839" y="126" text-anchor="middle" fill="#15803d" font-size="11" font-weight="600">已检测到 4 / 4 款</text>
+
+  <!-- Card 1: ChatGPT -->
+  <rect x="268" y="142" width="312" height="52" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+  <rect x="278" y="151" width="34" height="34" rx="8" fill="#10a37f"/>
+  <text x="295" y="173" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">CG</text>
+  <text x="322" y="164" fill="#0f172a" font-size="12.5" font-weight="600">ChatGPT</text>
+  <rect x="380" y="152" width="48" height="16" rx="8" fill="#dcfce7"/>
+  <text x="404" y="164" text-anchor="middle" fill="#15803d" font-size="10">已建入口</text>
+  <text x="322" y="180" fill="#64748b" font-size="10" font-family="Consolas, monospace">MSIX://OpenAI.Codex</text>
+  <rect x="524" y="156" width="46" height="24" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="547" y="172" text-anchor="middle" fill="#0f172a" font-size="11">启动</text>
+
+  <!-- Card 2: Cursor -->
+  <rect x="592" y="142" width="312" height="52" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+  <rect x="602" y="151" width="34" height="34" rx="8" fill="#2563eb"/>
+  <text x="619" y="173" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">CU</text>
+  <text x="646" y="164" fill="#0f172a" font-size="12.5" font-weight="600">Cursor</text>
+  <rect x="694" y="152" width="48" height="16" rx="8" fill="#dcfce7"/>
+  <text x="718" y="164" text-anchor="middle" fill="#15803d" font-size="10">已建入口</text>
+  <text x="646" y="180" fill="#64748b" font-size="10" font-family="Consolas, monospace">...\cursor\Cursor.exe</text>
+  <rect x="848" y="156" width="46" height="24" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="871" y="172" text-anchor="middle" fill="#0f172a" font-size="11">启动</text>
+
+  <!-- Card 3: Antigravity -->
+  <rect x="268" y="202" width="312" height="52" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+  <rect x="278" y="211" width="34" height="34" rx="8" fill="#7c3aed"/>
+  <text x="295" y="233" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">AG</text>
+  <text x="322" y="224" fill="#0f172a" font-size="12.5" font-weight="600">Antigravity</text>
+  <rect x="394" y="212" width="48" height="16" rx="8" fill="#fef3c7"/>
+  <text x="418" y="224" text-anchor="middle" fill="#b45309" font-size="10">已检测到</text>
+  <text x="322" y="240" fill="#64748b" font-size="10" font-family="Consolas, monospace">...\Antigravity.exe</text>
+  <rect x="506" y="216" width="64" height="24" rx="6" fill="#2563eb"/>
+  <text x="538" y="232" text-anchor="middle" fill="#ffffff" font-size="11">一键创建</text>
+
+  <!-- Card 4: Orca -->
+  <rect x="592" y="202" width="312" height="52" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+  <rect x="602" y="211" width="34" height="34" rx="8" fill="#0ea5e9"/>
+  <text x="619" y="233" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">OR</text>
+  <text x="646" y="224" fill="#0f172a" font-size="12.5" font-weight="600">Orca</text>
+  <rect x="684" y="212" width="48" height="16" rx="8" fill="#fef3c7"/>
+  <text x="708" y="224" text-anchor="middle" fill="#b45309" font-size="10">已检测到</text>
+  <text x="646" y="240" fill="#64748b" font-size="10" font-family="Consolas, monospace">...\orca\Orca.exe</text>
+  <rect x="830" y="216" width="64" height="24" rx="6" fill="#2563eb"/>
+  <text x="862" y="232" text-anchor="middle" fill="#ffffff" font-size="11">一键创建</text>
+
+  <!-- Managed Entries Section -->
+  <text x="252" y="294" fill="#0f172a" font-size="13" font-weight="600">已创建的托管代理入口</text>
+
+  <!-- Entry 1 -->
+  <rect x="252" y="306" width="668" height="96" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+  <rect x="268" y="322" width="36" height="36" rx="8" fill="#2563eb"/>
+  <text x="286" y="345" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700">CU</text>
+  <text x="316" y="336" fill="#0f172a" font-size="14" font-weight="700">Cursor（走代理）</text>
+  <rect x="438" y="323" width="118" height="18" rx="9" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="497" y="336" text-anchor="middle" fill="#2563eb" font-size="10.5">三通道 + settings.json</text>
+  <text x="316" y="355" fill="#64748b" font-size="11" font-family="Consolas, monospace">D:\Program Files\cursor\Cursor.exe</text>
+  <rect x="700" y="325" width="76" height="26" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="738" y="342" text-anchor="middle" fill="#0f172a" font-size="11">测通官方</text>
+  <rect x="784" y="325" width="52" height="26" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="810" y="342" text-anchor="middle" fill="#0f172a" font-size="11">启动</text>
+  <rect x="844" y="325" width="62" height="26" rx="6" fill="#ffffff" stroke="#fca5a5"/>
+  <text x="875" y="342" text-anchor="middle" fill="#dc2626" font-size="11">移除入口</text>
+  <line x1="268" y1="370" x2="904" y2="370" stroke="#e2e8f0" stroke-dasharray="4 3"/>
+  <text x="268" y="390" fill="#64748b" font-size="11">桌面快捷方式：Desktop\Cursor（走代理）.lnk (同原图标)</text>
+  <text x="772" y="390" fill="#64748b" font-size="11" font-family="Consolas, monospace">http://127.0.0.1:10808</text>
+
+  <!-- Entry 2 -->
+  <rect x="252" y="414" width="668" height="96" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+  <rect x="268" y="430" width="36" height="36" rx="8" fill="#10a37f"/>
+  <text x="286" y="453" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700">CG</text>
+  <text x="316" y="444" fill="#0f172a" font-size="14" font-weight="700">ChatGPT（走代理）</text>
+  <rect x="454" y="431" width="96" height="18" rx="9" fill="#f0fdf4" stroke="#bbf7d0"/>
+  <text x="502" y="444" text-anchor="middle" fill="#15803d" font-size="10.5">双通道 + MSIX</text>
+  <text x="316" y="463" fill="#64748b" font-size="11" font-family="Consolas, monospace">WindowsApps\OpenAI.Codex...\app\ChatGPT.exe</text>
+  <rect x="700" y="433" width="76" height="26" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="738" y="450" text-anchor="middle" fill="#0f172a" font-size="11">测通官方</text>
+  <rect x="784" y="433" width="52" height="26" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="810" y="450" text-anchor="middle" fill="#0f172a" font-size="11">启动</text>
+  <rect x="844" y="433" width="62" height="26" rx="6" fill="#ffffff" stroke="#fca5a5"/>
+  <text x="875" y="450" text-anchor="middle" fill="#dc2626" font-size="11">移除入口</text>
+  <line x1="268" y1="478" x2="904" y2="478" stroke="#e2e8f0" stroke-dasharray="4 3"/>
+  <text x="268" y="498" fill="#64748b" font-size="11">桌面快捷方式：Desktop\ChatGPT（走代理）.lnk (同原图标)</text>
+  <text x="772" y="498" fill="#64748b" font-size="11" font-family="Consolas, monospace">http://127.0.0.1:10808</text>
+</svg>

@@ -1,0 +1,81 @@
+name: Build & Release SoloProxy
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.22'
+
+      - name: Install Wails CLI
+        run: go install github.com/wailsapp/wails/v2/cmd/wails@v2.9.2
+
+      - name: Tidy & Build Windows Portable EXE
+        shell: pwsh
+        run: |
+          go mod tidy
+          wails build -clean -platform windows/amd64
+          Copy-Item "build/bin/SoloProxy.exe" "SoloProxy-zlhy7-win-amd64.exe"
+
+      - name: Upload Windows Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: soloproxy-windows
+          path: SoloProxy-zlhy7-win-amd64.exe
+
+  build-macos:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.22'
+
+      - name: Install Wails CLI
+        run: go install github.com/wailsapp/wails/v2/cmd/wails@v2.9.2
+
+      - name: Tidy & Build macOS Universal App
+        run: |
+          go mod tidy
+          wails build -clean -platform darwin/universal
+          ditto -c -k --sequesterRsrc --keepParent "build/bin/SoloProxy.app" "SoloProxy-zlhy7-mac-universal.zip"
+
+      - name: Upload macOS Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: soloproxy-macos
+          path: SoloProxy-zlhy7-mac-universal.zip
+
+  release:
+    needs: [build-windows, build-macos]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download Artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+          merge-multiple: true
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: release-assets/*
+          generate_release_notes: true
